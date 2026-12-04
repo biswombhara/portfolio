@@ -1,0 +1,326 @@
+/* ==========================================================================
+   ANIMATIONS & TRANSITIONS (HIGH-PERFORMANCE, GPU-ACCELERATED)
+   ========================================================================== */
+
+/* Fade-in & upward reveal for Hero & Initial Load */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-1 { animation-delay: 80ms; }
+.delay-2 { animation-delay: 160ms; }
+.delay-3 { animation-delay: 240ms; }
+.delay-4 { animation-delay: 320ms; }
+.delay-5 { animation-delay: 400ms; }
+
+/* Scroll Reveal Classes (Driven by IntersectionObserver) */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible,
+.reveal-init.reveal-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Staggered Children Reveal */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-stagger.reveal-visible > * {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.reveal-stagger.reveal-visible > *:nth-child(1) { transition-delay: 50ms; }
+.reveal-stagger.reveal-visible > *:nth-child(2) { transition-delay: 110ms; }
+.reveal-stagger.reveal-visible > *:nth-child(3) { transition-delay: 170ms; }
+.reveal-stagger.reveal-visible > *:nth-child(4) { transition-delay: 230ms; }
+.reveal-stagger.reveal-visible > *:nth-child(5) { transition-delay: 290ms; }
+.reveal-stagger.reveal-visible > *:nth-child(6) { transition-delay: 350ms; }
+.reveal-stagger.reveal-visible > *:nth-child(7) { transition-delay: 410ms; }
+.reveal-stagger.reveal-visible > *:nth-child(8) { transition-delay: 470ms; }
+
+/* Directional Slide Reveals */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-left.reveal-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-right.reveal-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-scale.reveal-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   SUNRISE & MOONRISE THEME TOGGLE ANIMATION
+   ========================================================================== */
+
+.theme-toggle-btn {
+  position: relative;
+  width: 5.25rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-subtle);
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Scenic Sky Viewport */
+.theme-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: background var(--transition-theme);
+  overflow: hidden;
+}
+
+/* Daylight Sky Gradient */
+.theme-sky.day {
+  background: linear-gradient(180deg, #38BDF8 0%, #BAE6FD 60%, #FEF08A 100%);
+}
+
+/* Deep Navy Night Sky Gradient */
+.theme-sky.night {
+  background: linear-gradient(180deg, #090D16 0%, #0F172A 60%, #1E293B 100%);
+}
+
+/* Horizon & Rolling Hills (Silhouette in foreground) */
+.theme-horizon {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 38%;
+  pointer-events: none;
+  z-index: 3;
+  transition: fill var(--transition-theme);
+}
+
+.theme-sky.day .theme-horizon-path {
+  fill: #60A5FA;
+  opacity: 0.6;
+}
+
+.theme-sky.night .theme-horizon-path {
+  fill: #0B1120;
+  opacity: 0.85;
+}
+
+/* Subtle Stars */
+.theme-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-sky.day .theme-stars {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.theme-sky.night .theme-stars {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sun Object (Sets below horizon in dark mode) */
+.celestial-sun {
+  position: absolute;
+  left: 0.45rem;
+  top: 0.35rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FDE047 30%, #F59E0B 100%);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.7), 0 0 18px rgba(253, 224, 71, 0.4);
+  z-index: 2;
+  transition: transform 0.8s cubic-bezier(0.34, 1.3, 0.64, 1),
+              opacity 0.75s ease;
+}
+
+/* Sun in Night mode: moves downward below horizon */
+.theme-sky.night .celestial-sun {
+  transform: translateY(2.4rem) scale(0.65);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Sun in Day mode: prominent and raised */
+.theme-sky.day .celestial-sun {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Moon Object (Rises from below horizon in dark mode) */
+.celestial-moon {
+  position: absolute;
+  right: 0.45rem;
+  top: 0.35rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F8FAFC 0%, #E2E8F0 60%, #94A3B8 100%);
+  box-shadow: 0 0 10px rgba(226, 232, 240, 0.6), 0 0 18px rgba(148, 163, 184, 0.3);
+  z-index: 2;
+  transition: transform 0.8s cubic-bezier(0.34, 1.3, 0.64, 1),
+              opacity 0.75s ease;
+}
+
+/* Moon in Day mode: sunk below horizon */
+.theme-sky.day .celestial-moon {
+  transform: translateY(2.4rem) scale(0.65);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Moon in Night mode: risen high */
+.theme-sky.night .celestial-moon {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Moon craters */
+.moon-crater {
+  position: absolute;
+  background-color: rgba(148, 163, 184, 0.35);
+  border-radius: 50%;
+}
+.moon-crater-1 { width: 5px; height: 5px; top: 5px; left: 8px; }
+.moon-crater-2 { width: 4px; height: 4px; top: 13px; left: 11px; }
+.moon-crater-3 { width: 3px; height: 3px; top: 10px; left: 18px; }
+
+/* Gentle Star Twinkle */
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.star-twinkle-1 { animation: starTwinkle 2.5s ease-in-out infinite; }
+.star-twinkle-2 { animation: starTwinkle 3.2s ease-in-out infinite 0.7s; }
+.star-twinkle-3 { animation: starTwinkle 2.1s ease-in-out infinite 1.4s; }
+
+/* Maintenance Popup & Expressive Emoji Motion */
+@keyframes popupPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes emojiBounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  40% {
+    transform: translateY(-6px) rotate(-4deg);
+  }
+  70% {
+    transform: translateY(-2px) rotate(4deg);
+  }
+}
+
+.popup-card-enter {
+  animation: popupPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.emoji-expressive-float {
+  display: inline-block;
+  animation: emojiBounce 2.2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   INTERACTION & REDUCED MOTION PREFERENCES
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .theme-sky.day .celestial-sun,
+  .theme-sky.night .celestial-moon {
+    transform: none !important;
+  }
+}
